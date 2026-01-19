@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Layout, Zap, Users, Target, Menu, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import heroImg from "@assets/generated_images/minimalist_high-end_office_interior_3d_render.png";
 
 export default function Home() {
@@ -9,16 +10,18 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="container mx-auto px-6 h-24 flex items-center justify-between">
-          <div className="flex items-center gap-3 group cursor-pointer">
-            <div className="w-10 h-10 bg-primary flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
-              <Plus className="text-primary-foreground w-6 h-6" />
+          <Link href="/">
+            <div className="flex items-center gap-3 group cursor-pointer">
+              <div className="w-10 h-10 bg-primary flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
+                <Plus className="text-primary-foreground w-6 h-6" />
+              </div>
+              <span className="font-serif text-2xl font-bold tracking-tight uppercase">Northstar</span>
             </div>
-            <span className="font-serif text-2xl font-bold tracking-tight uppercase">Northstar</span>
-          </div>
+          </Link>
           <div className="hidden lg:flex items-center gap-12 text-[10px] font-black uppercase tracking-[0.3em]">
-            <a href="#about" className="hover-underline-animation">The Advisor</a>
-            <a href="#services" className="hover-underline-animation">Optimization</a>
-            <a href="#pricing" className="hover-underline-animation">Retainer</a>
+            <Link href="/#about" className="hover-underline-animation">The Advisor</Link>
+            <Link href="/#services" className="hover-underline-animation">Optimization</Link>
+            <Link href="/#pricing" className="hover-underline-animation">Retainer</Link>
             <Button variant="outline" className="rounded-none border-primary px-8 h-12 hover:bg-primary hover:text-primary-foreground transition-all duration-300">
               Connect
             </Button>
@@ -117,9 +120,11 @@ export default function Home() {
               <div className="text-xs font-black uppercase tracking-[0.4em] text-primary mb-8">Optimization</div>
               <h3 className="font-serif text-5xl md:text-6xl font-bold mb-8 tracking-tighter leading-none">The Platform Standard.</h3>
               <p className="text-muted-foreground mb-12 font-medium">We audit, optimize, and maintain the critical core of your B2B platform.</p>
-              <Button variant="outline" className="rounded-none border-primary px-12 h-14 uppercase tracking-widest text-xs font-bold hover:bg-primary hover:text-primary-foreground transition-all">
-                View Methodology
-              </Button>
+              <Link href="/methodology">
+                <Button variant="outline" className="rounded-none border-primary px-12 h-14 uppercase tracking-widest text-xs font-bold hover:bg-primary hover:text-primary-foreground transition-all">
+                  View Methodology
+                </Button>
+              </Link>
             </div>
             
             <div className="lg:w-2/3 space-y-32">
@@ -216,7 +221,7 @@ export default function Home() {
               <div>
                 <h5 className="text-[10px] font-black uppercase tracking-[0.3em] mb-8 text-primary">Office</h5>
                 <ul className="space-y-4 text-sm text-muted-foreground font-medium">
-                  <li><a href="#" className="hover:text-primary transition-colors">Methodology</a></li>
+                  <li><Link href="/methodology" className="hover:text-primary transition-colors">Methodology</Link></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Case Studies</a></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Newsletter</a></li>
                 </ul>
